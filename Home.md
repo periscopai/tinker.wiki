@@ -1,1 +1,1 @@
-Welcome to the tinker wiki!
+Just a place to capture some notes and thoughts

@@ -120,11 +120,15 @@ $ sudo dpkg -i ./nv-tensorrt-repo-ubuntu1804-cuda10.2-trt7.0.0.11-ga-20191216_1-
 ...
 $ sudo apt-key add /var/nv-tensorrt-repo-cuda10.2-trt7.0.0.11-ga-20191216/7fa2af80.pub 
 OK
-$sudo apt-get update
+$ sudo apt-get update
 $ sudo apt-get install tensorrt
 
-# double check
+# CHECK that it is indeed 7.0 on 10.2
+$ dpkg -l | grep tensorrt
 
+ii  tensorrt      7.0.0.11-1+cuda10.2                              amd64        Meta package of TensorRT
+
+sudo apt-get install uff-converter-tf
 ```
 
 

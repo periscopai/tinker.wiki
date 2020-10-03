@@ -87,6 +87,10 @@ Cuda compilation tools, release 11.1, V11.1.74
 Build cuda_11.1.TC455_06.29069683_0
 ```
 
+## Install TensorRT 7.0
+
+
+
 
 
 

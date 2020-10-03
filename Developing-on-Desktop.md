@@ -125,12 +125,43 @@ $ sudo apt-get install tensorrt
 
 # CHECK that it is indeed 7.0 on 10.2
 $ dpkg -l | grep tensorrt
-
 ii  tensorrt      7.0.0.11-1+cuda10.2                              amd64        Meta package of TensorRT
 
-sudo apt-get install uff-converter-tf
+$ sudo apt-get install uff-converter-tf
 ```
 
+## Install libkafta
+
+```
+$ git clone https://github.com/edenhill/librdkafka.git
+$ cd librdkafka
+$ git reset --hard 7101c2310341ab3f4675fc565f64f0967e135a6a
+$ ./configure
+$ make
+$ sudo make install
+
+## Install Deepshit 5.0
+
+```shell
+# Download the debian package
+$ sudo apt-get install ./deepstream_sdk_5.0_amd64.deb
+```
+## run the test
+
+```shell
+deepstream-app -c /opt/nvidia/deepstream/deepstream-5.0/samples/configs/deepstream-app/source4_1080p_dec_infer-resnet_tracker_sgie_tiled_display_int8.txt
+```
+And it starts with a blank display, so you take you computer and you throw it out the f**** window
+
+So here is the story - For some reason gstreamer can't connect to the display via the DRI
+```
+libEGL warning: DRI2: failed to authenticate
+```
+
+### Encoding errors
+```
+sudo ln -s  /usr/lib/x86_64-linux-gnu/libnvidia-encode.so.440.33.01 /usr/lib/x86_64-linux-gnu/libnvidia-encode.so 
+```
 
 
 

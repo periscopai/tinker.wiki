@@ -76,18 +76,56 @@ sudo apt-key add /var/cuda-repo-10-2-local-10.2.89-440.33.01/7fa2af80.pub
 sudo apt-get update
 sudo apt-get install cuda-10.2
 ```
-check the cuda version you have. Make sure it is **10.2**
+check the cuda version you have. Make sure it is **10.2** - Also note that the CUDA version is 
+now 10.2 and not 11.0
 
-```
-nvcc --version
+``` shell
+$ nvcc --version
 nvcc: NVIDIA (R) Cuda compiler driver
-Copyright (c) 2005-2020 NVIDIA Corporation
-Built on Tue_Sep_15_19:10:02_PDT_2020
-Cuda compilation tools, release 11.1, V11.1.74
-Build cuda_11.1.TC455_06.29069683_0
+Copyright (c) 2005-2019 NVIDIA Corporation
+Built on Wed_Oct_23_19:24:38_PDT_2019
+Cuda compilation tools, release 10.2, V10.2.89
+$ nvidia-smi     
+Fri Oct  2 17:49:58 2020       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 440.33.01    Driver Version: 440.33.01    CUDA Version: 10.2     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|===============================+======================+======================|
+|   0  Graphics Device     On   | 00000000:01:00.0  On |                  N/A |
+| N/A   48C    P0    26W /  N/A |    495MiB /  7979MiB |      0%      Default |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                       GPU Memory |
+|  GPU       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|    0      1078      G   /usr/lib/xorg/Xorg                            34MiB |
+|    0      1123      G   /usr/bin/gnome-shell                          49MiB |
+|    0      1448      G   /usr/lib/xorg/Xorg                           278MiB |
+|    0      1593      G   /usr/bin/gnome-shell                         129MiB |
++-----------------------------------------------------------------------------+
+
 ```
 
 ## Install TensorRT 7.0
+
+Download the Debian package for [TensorRT7.0](https://developer.nvidia.com/nvidia-tensorrt-7x-download).
+You will need to login with you nvidia credentials. Make sure it is 7.0. not 7.1 or 7.2
+
+```shell
+$ cd nvidia 
+$ sudo dpkg -i ./nv-tensorrt-repo-ubuntu1804-cuda10.2-trt7.0.0.11-ga-20191216_1-1_amd64.deb 
+...
+$ sudo apt-key add /var/nv-tensorrt-repo-cuda10.2-trt7.0.0.11-ga-20191216/7fa2af80.pub 
+OK
+$sudo apt-get update
+$ sudo apt-get install tensorrt
+
+# double check
+
+```
 
 
 

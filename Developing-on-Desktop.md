@@ -13,9 +13,20 @@ This is based on [those instructions](https://docs.nvidia.com/metropolis/deepstr
 
 ## GStreamer Standard stuff
 ```
-sudo apt-get install libssl1.1 libgstreamer1.0-0 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-tools gstreamer1.0-plugins-ugly gstreamer1.0-libav libgstrtspserver-1.0-0 libjansson4
+sudo apt-get install libssl1.1 libgstreamer1.0-0 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-tools gstreamer1.0-plugins-ugly gstreamer1.0-libav libgstrtspserver-1.0-0 libjansson4 pkg-config libegl1 libglvnd-dev
 
 ```
+
+## Graphics Driver
+
+[download the driver 450.51](https://www.nvidia.com/Download/driverResults.aspx/160555/en-us)
+and runn the command 
+
+```shell
+$ chmod 755 NVIDIA-Linux-x86_64-450.51.run
+$ ./NVIDIA-Linux-x86_64-450.51.run
+```
+
 ## Update the drivers and Cuda
 
 Check the version you currently have

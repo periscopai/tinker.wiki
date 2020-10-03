@@ -20,42 +20,64 @@ sudo apt-get install libssl1.1 libgstreamer1.0-0 gstreamer1.0-plugins-good gstre
 ## Graphics Driver
 
 [download the driver 450.51](https://www.nvidia.com/Download/driverResults.aspx/160555/en-us)
-and runn the command 
+and run the command 
 
 ```shell
 $ chmod 755 NVIDIA-Linux-x86_64-450.51.run
 $ ./NVIDIA-Linux-x86_64-450.51.run
 ```
-
-## Update the drivers and Cuda
-
-Check the version you currently have
+You will get an error like "preinstall failed", **just ignore** and move along. It is a BS script that returns 1
+to scare people. 
 ```
 $ modinfo nvidia
 filename:       /lib/modules/5.4.0-48-generic/updates/dkms/nvidia.ko
-version:        450.66
-```
-Now, the instructions call for installing Cuda 11.1 which comes with it's own driver 
+version:        450.51
+
+nvidia-smi
+Fri Oct  2 17:34:17 2020       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 450.51       Driver Version: 450.51       CUDA Version: 11.0     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  GeForce RTX 2070    Off  | 00000000:01:00.0  On |                  N/A |
+| N/A   48C    P0    25W /  N/A |    476MiB /  7979MiB |      6%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|    0   N/A  N/A      1027      G   /usr/lib/xorg/Xorg                 18MiB |
+|    0   N/A  N/A      1212      G   /usr/bin/gnome-shell               50MiB |
+|    0   N/A  N/A      1417      G   /usr/lib/xorg/Xorg                256MiB |
+|    0   N/A  N/A      1558      G   /usr/bin/gnome-shell              131MiB |
+|    0   N/A  N/A      1944      G   gnome-control-center               12MiB |
+|    0   N/A  N/A      2922      G   /usr/lib/firefox/firefox            2MiB |
++-----------------------------------------------------------------------------+
 
 ```
-$ modinfo nvidia 
-filename:       /lib/modules/5.4.0-48-generic/kernel/drivers/video/nvidia.ko
-alias:          char-major-195-*
-version:        455.23.05
-```
 
-So first download the cuda installer matching the version in the instructions into your home dir.
-Then remove the existing driver
+Now I know it shows Cuda version 11.0 but don't pay attention to this
+
+## Cuda
 
 ```
-$ sudo dpkg -P $(dpkg -l | grep nvidia-driver | awk '{print $2}')
-$ sudo apt autoremove
+sudo apt autoremove --purge 'cuda*
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/cuda-ubuntu1804.pinsudo 
+mv cuda-ubuntu1804.pin /etc/apt/preferences.d/cuda-repository-pin-600
+wget http://developer.download.nvidia.com/compute/cuda/10.2/Prod/local_installers/cuda-repo-ubuntu1804-10-2-local-10.2.89-440.33.01_1.0-1_amd64.debsudo 
+dpkg -i cuda-repo-ubuntu1804-10-2-local-10.2.89-440.33.01_1.0-1_amd64.deb
+sudo apt-key add /var/cuda-repo-10-2-local-10.2.89-440.33.01/7fa2af80.pub
+sudo apt-get update
+sudo apt-get install cuda-10.2
 ```
-and reboot. In my case, I had to go in recovery mode to install the driver. Once you get the
-root prompt, go to location where you downloaded the installer and run it. 
+check the cuda version you have. Make sure it is **10.2**
 
-After all this is done, set the env variable, ldconfig and so on and you should be all set. 
-to make sure
 ```
 nvcc --version
 nvcc: NVIDIA (R) Cuda compiler driver

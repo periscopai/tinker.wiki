@@ -6,6 +6,7 @@
 
 <hr style="border:2px solid gray"> </hr>
 
+# 10/06/2020
 
 ## Agenda
 
@@ -16,18 +17,42 @@
 
 ### Cloud approach with WebRTC
 
+The idea is to run inference on the Cloud and feed the model over WebRTC using a standard web
+browser, this requiring no installation on the client side. The input could be a web or usb 
+camera connected to the laptop. Alternatively, one could connect a board like a raspberry pi, 
+attached with a camera and establish the session. 
+
+The incoming would be fed in the AI pipeline, and after composition, the resulting video stream 
+would be sent back to the client for monitoring. 
+
 ![webrct](https://github.com/periscopai/tinker/blob/main/doc/images/webrtc-cloud.png)
 
 ### Architecture
 
+This is really open for discussion. But basically connection scaling would take place via *k8s*, where either 
+the entire stack would reside in pod or only the backend with a front end in a separate pod. The problem is that 
+these pods are not stateless, so requests can not be load balanced randomly. 
+
 ![https://github.com/periscopai/tinker/blob/main/doc/images/periscopai-deployment-highlevel.png](https://github.com/periscopai/tinker/blob/main/doc/images/periscopai-deployment-highlevel.png)
+
 
 ### Front End
 
 ### Other Topics
 
+I am getting up to speed with Kubernetes. Two things came to my attention recently:
 
-## 10/06/2020
+* [microk8s](https://kubernetes.io/blog/2019/11/26/running-kubernetes-locally-on-linux-with-microk8s/) which allows you to create a working kubernetes deployment on your machine, or even add nodes such as our boards. 
+* [EKS Distro](https://aws.amazon.com/blogs/opensource/introducing-amazon-eks-distro/) which is basically the same stack that you find on AWS EKS but that you can use to prototype on your own infrastructure. 
+
+*EKS Distro* [can be combined with Microk8s](https://snapcraft.io/eks). thus providing a "AWS EKS" like environment on a single machine.
+Finally, there is an [experimental version of Rancher (RK2)](https://rancher.com/blog/2020/rke2-supports-amazon-eks-distro) which supports EKS Distro.
+
+The whole point of this is to create a fully operational k8s cluster on our dev machine that is in no way different with what we would have on AWS EKS (Cloud). 
+
+![https://aws.amazon.com/blogs/opensource/introducing-amazon-eks-distro/](https://d2908q01vomqb2.cloudfront.net/ca3512f4dfa95a03169c5a670a4c91a19b3077b4/2020/11/30/hausenblas_options-1000x.png)
+
+# 10/06/2020
 
 ## Agenda
 

@@ -1,10 +1,31 @@
 # Meetings
 
 **Table Of Content**
+  - [01/13/2021](#01132021)
   - [01/06/2021](#01062021)
   - [10/06/2020](#10062020)
 
 <hr style="border:2px solid gray"> </hr>
+
+# 01/13/2021
+
+## Agenda
+
+ - Moving Forward
+
+### Moving Forward
+
+There is a ton of stuff to run. Right I have been "learning" without producing anything meaningful. 
+So I think we need to specify the architecture and start working on some components. 
+
+Here are the things that I see:
+
+- API - What would the rest API look like
+- Backend Server - Do we use Rocket? Or something else? I think we should drop python all together and go Rust all the way. 
+  Note that we were looking at FastAPI and there is not equivalent at this time (But this guy seems intent on creating [FastAPI Rust](https://dev.to/dbanty/replacing-fastapi-with-rust-part-2-research-36pj))
+- Front End - What technology should we use? 
+- WebRTC - This is a long pole. I recently came across [this blog]()
+
 
 # 01/06/2021
 

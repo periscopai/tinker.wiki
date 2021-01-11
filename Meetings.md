@@ -24,7 +24,10 @@ Here are the things that I see:
 - Backend Server - Do we use Rocket? Or something else? I think we should drop python all together and go Rust all the way. 
   Note that we were looking at FastAPI and there is not equivalent at this time (But this guy seems intent on creating [FastAPI Rust](https://dev.to/dbanty/replacing-fastapi-with-rust-part-2-research-36pj))
 - Front End - What technology should we use? 
-- WebRTC - This is a long pole. I recently came across [this blog]()
+- WebRTC - This is a long pole. I recently came across [this blog](https://cedricverst.medium.com/streaming-surveillance-cameras-using-webrtc-403ef36795f8). This is interesting because it is very close to what we want to do in terms of video streaming. The blog speaks about WebRTC but the [open source version of kerberos](https://github.com/kerberos-io/opensource) doesn't seem to use webRTC. I was thinking of reaching out to the developer.
+- Kubernetes - All right the goal is to deliver this via EKS (which is what Kerberos is doing). 
+
+We ought to decide whether we want to work on an individual piece (divide and conquer) but considering that there is so many new things, I think we should tackle one piece at the time. 
 
 
 # 01/06/2021

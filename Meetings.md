@@ -20,7 +20,8 @@ So I think we need to specify the architecture and start working on some compone
 
 Here are the things that I see:
 
-- API - What would the rest API look like
+- API - What would the rest API look like.
+  * Perhaps it would make sense to define user stories - think how would this thing work from the end-user perspective. Doing this should help us understand what needs to be created.
 - Backend Server - Do we use Rocket? Or something else? I think we should drop python all together and go Rust all the way. 
   Note that we were looking at FastAPI and there is not equivalent at this time (But this guy seems intent on creating [FastAPI Rust](https://dev.to/dbanty/replacing-fastapi-with-rust-part-2-research-36pj))
 - Front End - What technology should we use? 
